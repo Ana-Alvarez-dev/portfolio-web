@@ -12,6 +12,7 @@ export default [
       'node_modules/**',
       'dist/**',
       '.astro/**',
+      '.lighthouseci/**',
       '.vercel/**',
       'coverage/**',
       'test/reports/**',

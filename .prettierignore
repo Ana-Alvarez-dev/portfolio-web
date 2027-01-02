@@ -5,6 +5,7 @@ node_modules/
 # Generated files
 dist/
 .astro/
+.lighthouseci/
 .vercel/
 coverage/
 

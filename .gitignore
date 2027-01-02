@@ -2,6 +2,10 @@
 dist/
 # generated types
 .astro/
+.lighthouseci/
+
+# Lighthouse CI artifacts
+test/reports/lighthouse/
 
 # dependencies
 node_modules/
