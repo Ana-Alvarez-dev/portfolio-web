@@ -1,9 +1,11 @@
-//Un Smoke Test es una prueba básica que comprueba si las funcionalidades esenciales de una aplicación están operativas.
 import { describe, it, beforeEach, afterEach } from 'mocha';
 import { expect } from 'chai';
+import webdriver from 'selenium-webdriver';
 import type { WebDriver } from 'selenium-webdriver';
 
 import { createDriver, BASE_URL } from '../config/webdriver.config.ts';
+
+const { until } = webdriver;
 
 describe('Portfolio Web - Smoke Test', function () {
   let driver: WebDriver | undefined;
@@ -25,6 +27,8 @@ describe('Portfolio Web - Smoke Test', function () {
     }
 
     await driver.get(BASE_URL);
+
+    await driver.wait(until.titleIs('Astro'), 10000);
 
     const title = await driver.getTitle();
 
