@@ -14,7 +14,9 @@
     "check": "astro check",
     "test": "mocha",
     "test:e2e": "mocha",
-    "test:types": "tsc --project test/tsconfig.json --noEmit"
+    "test:types": "tsc --project test/tsconfig.json --noEmit",
+    "lint": "eslint .",
+"lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.13",
@@ -26,6 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
@@ -33,9 +36,14 @@
     "@types/react-dom": "^19.3.0",
     "@types/selenium-webdriver": "^4.35.7",
     "chai": "^6.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
     "mocha": "^12.0.3",
     "selenium-webdriver": "^4.55.0",
     "tsx": "^4.23.18",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
   }
 }
