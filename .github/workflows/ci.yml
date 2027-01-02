@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Code Quality and Build
+    name: Code Quality, Build and E2E Testing
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -49,3 +49,38 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Verify Chrome installation
+        run: google-chrome --version
+
+      - name: Start preview server and run E2E tests
+        env:
+          BASE_URL: http://127.0.0.1:4321
+          HEADLESS: 'true'
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > preview.log 2>&1 &
+          SERVER_PID=$!
+
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for attempt in {1..30}; do
+            if curl --fail --silent "$BASE_URL" > /dev/null; then
+              echo "Preview server is ready"
+              npm run test:e2e
+              exit $?
+            fi
+            sleep 2
+          done
+
+          echo "Preview server failed to start"
+          cat preview.log
+          exit 1
+
+      - name: Upload preview server logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-server-logs
+          path: preview.log
+          if-no-files-found: ignore
+          retention-days: 7
