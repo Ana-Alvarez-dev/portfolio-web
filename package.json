@@ -15,5 +15,25 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
-  }
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.12",
+    "@types/selenium-webdriver": "^4.35.7",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "selenium-webdriver": "^4.55.0",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+  "dev": "astro dev",
+  "build": "astro build",
+  "preview": "astro preview",
+  "astro": "astro",
+  "test": "mocha",
+  "test:e2e": "mocha",
+  "test:types": "tsc --project test/tsconfig.json"
+}
+
 }
