@@ -1,0 +1,22 @@
+
+# Dependencies
+node_modules/
+
+# Generated files
+dist/
+.astro/
+.vercel/
+coverage/
+
+# Testing artifacts
+test/reports/
+test/screenshots/
+
+# AI agent runtime
+.github/modernize/.runtime/
+
+# Dependency lock file
+package-lock.json
+
+# Logs
+*.log

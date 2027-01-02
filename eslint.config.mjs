@@ -1,22 +1,22 @@
-
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import astro from 'eslint-plugin-astro';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
+import prettier from 'eslint-config-prettier/flat';
 
 export default [
   // Generated files and dependencies
   {
     ignores: [
-    'node_modules/**',
-    'dist/**',
-    '.astro/**',
-    '.vercel/**',
-    'coverage/**',
-    'test/reports/**',
-    'test/screenshots/**',
-    '.github/modernize/.runtime/**',
+      'node_modules/**',
+      'dist/**',
+      '.astro/**',
+      '.vercel/**',
+      'coverage/**',
+      'test/reports/**',
+      'test/screenshots/**',
+      '.github/modernize/.runtime/**',
     ],
   },
 
@@ -70,4 +70,6 @@ export default [
       globals: globals.node,
     },
   },
+  // Prettier integration
+  prettier,
 ];

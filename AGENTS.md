@@ -1,10 +1,6 @@
-
-
 ## Documentation
 
 - Update documentation when behavior changes.
-
-
 
 ## Development
 

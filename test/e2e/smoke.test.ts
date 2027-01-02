@@ -3,36 +3,31 @@ import { describe, it, beforeEach, afterEach } from 'mocha';
 import { expect } from 'chai';
 import type { WebDriver } from 'selenium-webdriver';
 
-import {
-    createDriver,
-    BASE_URL
-} from '../config/webdriver.config.ts';
+import { createDriver, BASE_URL } from '../config/webdriver.config.ts';
 
 describe('Portfolio Web - Smoke Test', function () {
+  let driver: WebDriver | undefined;
 
-    let driver: WebDriver | undefined;
+  beforeEach(async function () {
+    driver = await createDriver();
+  });
 
-    beforeEach(async function () {
-        driver = await createDriver();
-    });
+  afterEach(async function () {
+    if (driver) {
+      await driver.quit();
+      driver = undefined;
+    }
+  });
 
-    afterEach(async function () {
-        if (driver) {
-            await driver.quit();
-            driver = undefined;
-        }
-    });
+  it('should load the Astro homepage', async function () {
+    if (!driver) {
+      throw new Error('WebDriver was not initialized');
+    }
 
-    it('should load the Astro homepage', async function () {
+    await driver.get(BASE_URL);
 
-        if (!driver) {
-            throw new Error('WebDriver was not initialized');
-        }
+    const title = await driver.getTitle();
 
-        await driver.get(BASE_URL);
-
-        const title = await driver.getTitle();
-
-        expect(title).to.equal('Astro');
-    });
+    expect(title).to.equal('Astro');
+  });
 });
